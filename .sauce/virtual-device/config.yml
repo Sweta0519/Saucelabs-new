@@ -1,0 +1,27 @@
+apiVersion: v1alpha
+kind: appium
+sauce:
+  region: us-west-1
+  concurrency: 1
+  metadata:
+    name: Virtual Device Mobile App Test
+    tags:
+      - mobile
+      - android
+      - virtual-device
+    build: "1.0"
+
+appium:
+  app: "path/to/your/app.apk"  # Replace with actual app path or SauceLabs storage URL
+  capabilities:
+    deviceName: "Samsung Galaxy S10"
+    platformVersion: "10"
+    platformName: "Android"
+    automationName: "UiAutomator2"
+    deviceType: "emulator"  # For virtual device
+  rootDir: "src/test/java"
+  testMatch: ["**/VirtualDeviceTest.java"]
+
+env:
+  SAUCE_USERNAME: $SAUCE_USERNAME
+  SAUCE_ACCESS_KEY: $SAUCE_ACCESS_KEY

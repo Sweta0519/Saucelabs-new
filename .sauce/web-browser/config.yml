@@ -1,0 +1,19 @@
+apiVersion: v1alpha
+kind: selenium
+sauce:
+  region: us-west-1
+  concurrency: 1
+  metadata:
+    name: Web Browser Test
+    tags:
+      - web
+      - browser
+    build: "1.0"
+
+selenium:
+  rootDir: "src/test/java"
+  testMatch: ["**/WebBrowserTest.java"]
+
+env:
+  SAUCE_USERNAME: $SAUCE_USERNAME
+  SAUCE_ACCESS_KEY: $SAUCE_ACCESS_KEY
